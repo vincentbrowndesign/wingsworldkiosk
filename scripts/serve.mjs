@@ -3,8 +3,9 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../public/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../public/', import.meta.url));
 const port = Number(process.env.PORT || 3300);
 const local = !process.env.SUPABASE_URL;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',

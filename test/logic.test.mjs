@@ -38,8 +38,8 @@ test('text link needs a real number', () => {
   assert.equal(smsLink('(214) 555-0100', 'Hi there'), 'sms:2145550100?&body=Hi%20there');
 });
 
-test('config has three slides and a menu link', () => {
-  assert.equal(config.slides.length, 3);
+test('config has a menu link and a positive call timeout', () => {
+  assert.ok(config.ringSeconds > 0);
   assert.match(config.menuUrl, /^https:\/\//);
 });
 

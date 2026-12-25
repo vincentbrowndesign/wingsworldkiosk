@@ -153,9 +153,15 @@ async function connect() {
 }
 
 async function start() {
-  if (isIos && !standalone) return view('install');
+  if (isIos && !standalone) {
+    status('Home Screen setup');
+    return view('install');
+  }
   state.staff = loadStaff();
-  if (!state.staff) return view('signin');
+  if (!state.staff) {
+    status('Phone setup');
+    return view('signin');
+  }
   try {
     await connect();
     const callFromNotification = new URLSearchParams(location.search).get('call');
@@ -219,7 +225,13 @@ $('hangup').addEventListener('click', () => {
   state.ring = null;
   view('ready');
 });
-$('notice-ok').addEventListener('click', () => view(state.staff ? 'ready' : 'signin'));
+$('notice-ok').addEventListener('click', () => {
+  if (state.staff && !state.channel) {
+    view('connecting');
+    return start();
+  }
+  view(state.staff ? 'ready' : 'signin');
+});
 
 navigator.serviceWorker?.addEventListener('message', (e) => {
   if (e.data?.type === 'open-call' && !state.call && app.dataset.view !== 'incoming') view('connecting');

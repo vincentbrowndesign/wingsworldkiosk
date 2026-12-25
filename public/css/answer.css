@@ -1,28 +1,30 @@
-:root { --bg: #0b0b0b; --text: #fff; --gold: #c9a227; --muted: rgba(255, 255, 255, 0.7); color-scheme: dark; }
+:root { color-scheme: dark; --bg: #211b14; --text: #fffaf0; --gold: #f8bd1d; --muted: #d6cbb9; --line: #625744; font: 17px/1.45 system-ui, -apple-system, sans-serif; }
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, sans-serif; }
-main { padding: calc(16px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
-header { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-bottom: 32px; }
-.mark { color: var(--gold); font-weight: 700; margin-right: auto; font-size: 17px; }
-#status-dot { width: 9px; height: 9px; border-radius: 50%; background: #777; }
-#status-dot.ok { background: #3ec46d; }
-h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+main { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.mark { margin-right: auto; font-size: 20px; font-weight: 800; color: var(--gold); }
+#status-dot { width: 9px; height: 9px; border-radius: 50%; background: #988b76; }
+#status-dot.ok { background: #59c87a; }
 section { display: none; }
-#app[data-view='install'] [data-for='install'], #app[data-view='signin'] [data-for='signin'], #app[data-view='ready'] [data-for='ready'],
-#app[data-view='incoming'] [data-for='incoming'], #app[data-view='connecting'] [data-for='connecting'],
-#app[data-view='incall'] [data-for='incall'], #app[data-view='notice'] [data-for='notice'] { display: block; }
-form { display: grid; gap: 16px; }
-label { display: grid; gap: 6px; color: var(--muted); font-size: 15px; }
-input[type='text'], input:not([type]) { font: inherit; padding: 14px; border-radius: 12px; border: 1px solid #444; background: #161616; color: var(--text); }
-.check { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
-.check input { width: 22px; height: 22px; }
-.button { font: 600 18px system-ui, sans-serif; border-radius: 999px; padding: 16px 28px; border: 2px solid var(--gold); min-height: 56px; width: 100%; }
-.button.gold { background: var(--gold); color: #000; }
-.button.ghost { background: transparent; color: var(--text); border-color: #555; margin-top: 8px; }
-.button.end { background: #c62828; border-color: #c62828; color: #fff; position: fixed; left: 20px; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); width: auto; }
-.row { display: grid; gap: 12px; margin-top: 24px; }
-.note { color: var(--muted); font-size: 14px; }
-#app[data-view='incall'] { padding: 0; max-width: none; }
-#app[data-view='incall'] header { display: none; }
-.call #remote { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-.call #self { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; width: 28vw; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 2px solid var(--gold); transform: scaleX(-1); }
+#app[data-view="install"] [data-for="install"], #app[data-view="signin"] [data-for="signin"],
+#app[data-view="ready"] [data-for="ready"], #app[data-view="incoming"] [data-for="incoming"],
+#app[data-view="connecting"] [data-for="connecting"], #app[data-view="incall"] [data-for="incall"],
+#app[data-view="notice"] [data-for="notice"] { display: block; }
+.eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; margin: 0 0 8px; }
+h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -.035em; margin: 0 0 12px; }
+p { color: var(--muted); margin: 0 0 20px; }
+form, .row { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; color: var(--muted); }
+input:not([type="checkbox"]) { font: inherit; color: var(--text); background: #30271b; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 50px; }
+.check { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+.check input { width: 22px; height: 22px; accent-color: var(--gold); }
+.button { font: 700 18px system-ui, sans-serif; border-radius: 14px; padding: 14px 20px; min-height: 54px; width: 100%; cursor: pointer; }
+.gold { background: var(--gold); color: var(--bg); border: 2px solid var(--gold); }
+.ghost { background: transparent; color: var(--text); border: 2px solid var(--line); }
+.end { background: #b72b24; color: white; border: 2px solid #b72b24; position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 20px; width: calc(100% - 40px); }
+.note { font-size: 14px; margin-top: 12px; }
+#app[data-view="incall"] { padding: 0; max-width: none; }
+#app[data-view="incall"] header { display: none; }
+.call #remote { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #111; }
+.call #self { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; width: 28vw; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 2px solid var(--gold); }

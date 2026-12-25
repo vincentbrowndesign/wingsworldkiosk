@@ -1,45 +1,13 @@
 {
-  "brand": {
-    "name": "Wings World",
-    "logo": "/brand/logo-from-site.png"
-  },
   "menuUrl": "https://www.wingsworldfood.com",
   "timeZone": "America/Chicago",
   "hours": {
-    "default": {
-      "open": "11:00",
-      "close": "21:00"
-    },
+    "default": { "open": "11:00", "close": "21:00" },
     "days": {}
-  },
-  "closed": {
-    "youtube": "",
-    "message": "We're closed right now"
   },
   "missedCall": {
     "textNumber": "",
     "textMessage": "Hi Wings World, I tried calling from the kiosk."
   },
-  "slides": [
-    {
-      "headline": "Order|online!",
-      "body": "Scan the code with your phone camera to see the menu.",
-      "image": ""
-    },
-    {
-      "headline": "Talk to|us live!",
-      "body": "Tap the button to video call the Wings World team.",
-      "image": "",
-      "needsCalls": true
-    },
-    {
-      "headline": "World|famous!",
-      "body": "Ask about Party Wings for your next event.",
-      "image": ""
-    }
-  ],
-  "slideSeconds": 8,
-  "ringSeconds": 45,
-  "idleResetSeconds": 60,
-  "marquee": "Scan for the menu!"
+  "ringSeconds": 45
 }

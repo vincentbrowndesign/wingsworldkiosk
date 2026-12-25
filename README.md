@@ -1,26 +1,32 @@
-# Wings World counter kiosk
+# Wings World kiosk
 
-Software for the Wings World counter tablet (TCL TAB 8 Gen 2 on an onn metal stand) and the staff phones that answer it.
+The counter tablet opens `/` and the staff phone opens `/answer.html`. The tablet shows a menu QR code and a Talk to us button. The phone receives an alert, opens the answering screen, and can join a video call.
 
-- **Tablet** (`/`): while open (11 AM–9 PM, America/Chicago) shows a 3-slide rotation, the brand signature, a menu QR code and **Tap to talk to us**. Tapping starts a video call to staff. Closed: plays the configured YouTube video/playlist with hours and the menu QR.
-- **Staff phone** (`/answer.html`): saved to the iPhone Home Screen. Gets a notification when the kiosk calls; tap → Answer. Owner and managers can all register; the first to answer takes the call, the others are told who did.
-- **Missed call** (no answer in 45 s): the tablet shows a QR code that opens a text message to the restaurant.
-- **Call history**: every ring, answer, miss and drop is written to `kiosk_events` (who answered, how long).
+## Local preview
 
-## Change what the kiosk shows
-
-Edit `public/config.json` (slides, hours, YouTube link, menu link, text number, colors, logo) and redeploy. Slide images go in `public/slides/` and are referenced as `/slides/name.jpg`. The tablet re-checks hours every 30 seconds; reload it to pick up new content.
-
-## Run locally
+Use Node 20 or newer.
 
 ```
-npm install
-npm run dev     # http://localhost:3300/?key=dev-kiosk  and  /answer.html (code 1234)
+npm ci
+npm run dev
+```
+
+Open the kiosk at `http://localhost:3300/?key=dev-kiosk` and the answering page at `http://localhost:3300/answer.html`. The local call channel works between browser tabs. It does not send phone notifications.
+
+```
 npm test
+npx playwright install chromium
+npm run test:call-browser
 ```
 
-Without Supabase settings the dev server uses a same-browser call channel, so a kiosk tab and a staff tab can call each other with no accounts. Push alerts are not sent locally.
+The browser test needs the local preview running on port 3300. See `docs/LOCAL-CALL-TEST.md` for details.
 
-## How calls work
+## Kiosk content
 
-Video goes directly between the tablet and the phone (WebRTC). A Supabase Realtime channel with a secret name carries the call setup. The server (`/api`) checks the kiosk key and staff code, stores phone alert subscriptions, and sends Web Push alerts (VAPID). Tables have row-level security with no public access. See `docs/` for setup and `NEXT_TASK.md` for what is still open.
+Edit the menu link, hours, time zone, missed-call number, and ring duration in `public/config.json`. After changing the menu link or missed-call number, run `npm run qr` and commit the updated `public/qr.json`.
+
+## Live service
+
+The app retains the existing Vercel functions and calling-service integration. A live deployment requires the calling service and push delivery to be configured by the authorized project administrator. The kiosk shows a clear unavailable message if it cannot connect. The existing device guides are in `docs/`.
+
+See `NEXT_TASK.md` for the remaining acceptance test.
